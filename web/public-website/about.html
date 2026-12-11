@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9F8] text-slate-900" data-page="about">
+
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 text-xl font-bold text-slate-900">
+                <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                <span>Jobsvai<span class="text-teal-600">Portal</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+                <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Home</a>
+                <a href="jobs.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Find Jobs</a>
+                <a href="companies.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Companies</a>
+                <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-teal-600 shadow-sm">About</a>
+                <a href="contact.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+            </div>
+
+            <div id="nav-auth-area" class="hidden md:flex items-center gap-2.5"></div>
+
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer" aria-label="Toggle Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
+            <a href="index.html" class="block text-slate-600 font-medium">Home</a>
+            <a href="jobs.html" class="block text-slate-600 font-medium">Find Jobs</a>
+            <a href="companies.html" class="block text-slate-600 font-medium">Companies</a>
+            <a href="about.html" class="block text-teal-600 font-semibold">About</a>
+            <a href="contact.html" class="block text-slate-600 font-medium">Contact</a>
+            <div id="mobile-nav-auth-area"></div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <section class="bg-slate-950 bg-grid-dark text-white py-20 px-6">
+            <div class="max-w-5xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-400/25 text-xs font-semibold uppercase tracking-wider mb-4">
+                    Our Mission
+                </span>
+                <h1 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">Built for Transparent, Role-Safe Hiring</h1>
+                <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+                    JobsvaiPortal connects verified companies with skilled talent through isolated portals for Candidates, Employers, and Platform Administrators.
+                </p>
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-6 py-16 space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bento-card p-7">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-600/15 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Verified Employers</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">Companies submit CIN, GST, and registration details for Admin review before earning a Verified badge.</p>
+                </div>
+
+                <div class="bento-card p-7">
+                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-600/15 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Strict Role Separation</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">Route guards isolate Candidate, Employer, and Admin dashboards so unauthorized cross-role access is blocked.</p>
+                </div>
+
+                <div class="bento-card p-7">
+                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-700/15 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Backend-Ready Architecture</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">Modular auth and data layers make connecting Node.js, Django, or Laravel REST APIs fast and clean.</p>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-200 p-8 shadow-sm flex flex-wrap items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-950 mb-1">Ready to explore JobsvaiPortal?</h3>
+                    <p class="text-slate-600 text-sm">Browse live roles or jump straight into your role portal.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="jobs.html" class="btn-gradient px-5 py-2.5 rounded-xl text-sm font-semibold">Browse Jobs</a>
+                    <a href="login.html" class="border border-slate-200 hover:bg-slate-50 text-slate-800 px-5 py-2.5 rounded-xl text-sm font-semibold">Open Portals</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 text-center py-6 text-xs border-t border-slate-800">
+        <p>&copy; 2026 JobsvaiPortal. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+</body>
+</html>

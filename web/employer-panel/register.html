@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Register | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen bg-[#F8F9F8] text-slate-900" data-page="employer-register">
+
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+        <aside class="hidden lg:flex lg:col-span-5 bg-slate-950 bg-grid-dark text-white p-10 flex-col justify-between">
+            <div>
+                <a href="../public-website/index.html" class="inline-flex items-center gap-2.5 text-xl font-bold text-white">
+                    <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                    <span>JobsvaiPortal</span>
+                </a>
+
+                <div class="mt-14">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 text-xs font-semibold mb-4">
+                        Employer Onboarding
+                    </span>
+                    <h2 class="text-3xl font-extrabold leading-tight mb-4">Register Your Company &amp; Start Hiring</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Create your employer account, complete business verification, and reach thousands of candidates.
+                    </p>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 text-xs text-slate-400">
+                Verified employers receive a trust badge across all job cards and appear in the Public Verified Companies directory.
+            </div>
+        </aside>
+
+        <main class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-10 bg-grid-light">
+            <div class="flex items-center justify-between max-w-xl w-full mx-auto">
+                <a href="../public-website/index.html" class="text-sm font-semibold text-slate-600 hover:text-teal-600">&larr; Public Home</a>
+                <a href="../candidate-panel/register.html" class="text-xs font-semibold text-slate-500 hover:text-slate-900">Job Seeker? Candidate Register &rarr;</a>
+            </div>
+
+            <div class="w-full max-w-xl mx-auto my-8 bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-9 shadow-xl shadow-slate-900/5">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 text-xs font-semibold mb-3">
+                    Step 1 of 2 &bull; Company Setup
+                </span>
+                <h1 class="text-2xl font-extrabold text-slate-950 mb-1">Register Your Company</h1>
+                <p class="text-sm text-slate-500 mb-6">Create an employer account and submit company verification details.</p>
+
+                <div id="register-error" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm"></div>
+
+                <form id="employer-register-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="emp-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Recruiter Full Name</label>
+                            <input id="emp-name" type="text" required placeholder="Priya Shah" class="input-modern">
+                        </div>
+                        <div>
+                            <label for="emp-company" class="block text-sm font-semibold text-slate-700 mb-1.5">Company Name</label>
+                            <input id="emp-company" type="text" required placeholder="TechNova Pvt Ltd" class="input-modern">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="emp-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Work Email</label>
+                            <input id="emp-email" type="email" required placeholder="hr@company.com" class="input-modern">
+                        </div>
+                        <div>
+                            <label for="emp-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Contact Phone</label>
+                            <input id="emp-phone" type="tel" required placeholder="+91 98250 00000" class="input-modern">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="emp-industry" class="block text-sm font-semibold text-slate-700 mb-1.5">Industry</label>
+                            <select id="emp-industry" class="input-modern">
+                                <option value="Software Development">Software Development</option>
+                                <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+                                <option value="Finance & FinTech">Finance &amp; FinTech</option>
+                                <option value="Design & Creative">Design &amp; Creative</option>
+                                <option value="Data & Analytics">Data &amp; Analytics</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="emp-location" class="block text-sm font-semibold text-slate-700 mb-1.5">City / Location</label>
+                            <input id="emp-location" type="text" required placeholder="Ahmedabad, Gujarat" class="input-modern">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="emp-website" class="block text-sm font-semibold text-slate-700 mb-1.5">Company Website (Optional)</label>
+                        <input id="emp-website" type="url" placeholder="https://company.com" class="input-modern">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="emp-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+                            <input id="emp-password" type="password" required minlength="6" placeholder="Min 6 characters" class="input-modern">
+                        </div>
+                        <div>
+                            <label for="emp-confirm-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Confirm Password</label>
+                            <input id="emp-confirm-password" type="password" required minlength="6" placeholder="Repeat password" class="input-modern">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm cursor-pointer transition shadow-lg shadow-emerald-600/20">
+                        Create Employer Account
+                    </button>
+                </form>
+
+                <p class="text-center text-sm text-slate-600 mt-6">
+                    Already registered?
+                    <a href="login.html" class="font-semibold text-teal-600 hover:underline">Employer Login</a>
+                </p>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">
+                &copy; 2026 JobsvaiPortal &bull; Employer Onboarding
+            </div>
+        </main>
+    </div>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+    <script src="js/employer.js"></script>
+</body>
+</html>

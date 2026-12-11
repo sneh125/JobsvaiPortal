@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Login | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen bg-[#F8F9F8] text-slate-900" data-page="candidate-login">
+
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Obsidian Brand Panel -->
+        <aside class="hidden lg:flex lg:col-span-5 bg-slate-950 bg-grid-dark text-white p-10 flex-col justify-between relative overflow-hidden">
+            <div>
+                <a href="../public-website/index.html" class="inline-flex items-center gap-2.5 text-xl font-bold text-white">
+                    <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                    <span>JobsvaiPortal</span>
+                </a>
+
+                <div class="mt-14">
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/25 text-xs font-semibold mb-4">
+                        Candidate Portal
+                    </span>
+                    <h2 class="text-3xl font-extrabold leading-tight mb-4">Your Next Career Milestone Starts Here</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-8">
+                        Track applications in real time, bookmark verified roles, and apply in one click.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">&#10003;</span> Verified hiring companies only</li>
+                        <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">&#10003;</span> OTP-secured candidate accounts</li>
+                        <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">&#10003;</span> Role-isolated private dashboard</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 text-xs text-slate-300">
+                "Found and applied to 3 verified engineering roles in under 5 minutes." &mdash; <strong class="text-white">Aarav Patel</strong>
+            </div>
+        </aside>
+
+        <!-- Right Auth Canvas -->
+        <main class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-10 bg-grid-light">
+            <div class="flex items-center justify-between max-w-md w-full mx-auto">
+                <a href="../public-website/index.html" class="text-sm font-semibold text-slate-600 hover:text-teal-600">&larr; Public Home</a>
+                <div class="flex items-center gap-3 text-xs font-semibold">
+                    <a href="../employer-panel/login.html" class="text-slate-500 hover:text-slate-900">Employer</a>
+                    <span class="text-slate-300">/</span>
+                    <a href="../web-admin/login.html" class="text-slate-500 hover:text-slate-900">Admin</a>
+                </div>
+            </div>
+
+            <div class="w-full max-w-md mx-auto my-8 bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-9 shadow-xl shadow-slate-900/5">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 ring-1 ring-teal-700/15 text-xs font-semibold mb-3">
+                    Candidate Sign In
+                </span>
+                <h1 class="text-2xl font-extrabold text-slate-950 mb-1">Welcome Back</h1>
+                <p class="text-sm text-slate-500 mb-6">Access your applications, saved jobs, and profile.</p>
+
+                <div id="login-error" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm"></div>
+
+                <form id="candidate-login-form" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
+                        <input id="login-email" type="email" required placeholder="candidate@jobsvai.com" class="input-modern">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="login-password" class="block text-sm font-semibold text-slate-700">Password</label>
+                            <a href="forgot-password.html" class="text-xs font-semibold text-teal-600 hover:underline">Forgot Password?</a>
+                        </div>
+                        <input id="login-password" type="password" required placeholder="Enter your password" class="input-modern">
+                    </div>
+
+                    <button type="submit" class="btn-gradient w-full py-3 rounded-xl font-semibold text-sm cursor-pointer">
+                        Sign In as Candidate
+                    </button>
+                </form>
+
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <button id="fill-demo-candidate" type="button" class="w-full border border-teal-200 bg-teal-50/70 hover:bg-teal-100 text-teal-800 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition">
+                        Fill Demo Candidate (candidate@jobsvai.com)
+                    </button>
+                </div>
+
+                <p class="text-center text-sm text-slate-600 mt-6">
+                    New to JobsvaiPortal?
+                    <a href="register.html" class="font-semibold text-teal-600 hover:underline">Create Candidate Account</a>
+                </p>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">
+                &copy; 2026 JobsvaiPortal &bull; Candidate Portal
+            </div>
+        </main>
+    </div>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+    <script src="js/candidate.js"></script>
+</body>
+</html>

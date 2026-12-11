@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9F8] text-slate-900" data-page="jobs">
+
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 text-xl font-bold text-slate-900">
+                <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                <span>Jobsvai<span class="text-teal-600">Portal</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+                <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Home</a>
+                <a href="jobs.html" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-teal-600 shadow-sm">Find Jobs</a>
+                <a href="companies.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Companies</a>
+                <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">About</a>
+                <a href="contact.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+            </div>
+
+            <div id="nav-auth-area" class="hidden md:flex items-center gap-2.5"></div>
+
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer" aria-label="Toggle Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
+            <a href="index.html" class="block text-slate-600 font-medium">Home</a>
+            <a href="jobs.html" class="block text-teal-600 font-semibold">Find Jobs</a>
+            <a href="companies.html" class="block text-slate-600 font-medium">Companies</a>
+            <a href="about.html" class="block text-slate-600 font-medium">About</a>
+            <a href="contact.html" class="block text-slate-600 font-medium">Contact</a>
+            <div id="mobile-nav-auth-area"></div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Search Header Band -->
+        <section class="bg-grid-light hero-aurora border-b border-slate-200/80 py-10 px-6">
+            <div class="max-w-7xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Job Search &amp; Filter</span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-950 mt-1">Discover Open Roles</h1>
+                <p class="text-slate-600 mt-1 max-w-2xl text-sm sm:text-base">
+                    Filter openings by category, division, salary range, and keyword with instant URL-synced results.
+                </p>
+
+                <!-- Top Search & Sort Bar -->
+                <div class="mt-6 bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-lg shadow-slate-900/5">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                        <div class="md:col-span-6 relative">
+                            <input
+                                id="filter-keyword"
+                                type="text"
+                                placeholder="Search job title, skill (e.g. React, Python), or company..."
+                                class="input-modern"
+                            >
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <select id="filter-type" class="input-modern" aria-label="Job Type">
+                                <option value="">All Job Types</option>
+                                <option value="Full-Time">Full-Time</option>
+                                <option value="Part-Time">Part-Time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Contract">Contract</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-3 flex gap-2">
+                            <select id="filter-sort" class="input-modern" aria-label="Sort Jobs">
+                                <option value="newest">Sort: Newest First</option>
+                                <option value="salary_desc">Salary: High to Low</option>
+                                <option value="salary_asc">Salary: Low to High</option>
+                            </select>
+                            <button id="mobile-filters-toggle" type="button" class="lg:hidden px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold shrink-0 cursor-pointer">
+                                Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-Column Sidebar + Results Layout -->
+        <section id="jobs-results-section" class="max-w-7xl w-full mx-auto px-6 py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Filter Sidebar -->
+                <aside id="jobs-filter-sidebar" class="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-7 lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                        <h2 class="text-base font-extrabold text-slate-950">Filter Results</h2>
+                        <button id="clear-filters-btn" type="button" class="text-xs font-semibold text-teal-600 hover:text-teal-700 cursor-pointer">
+                            Reset All
+                        </button>
+                    </div>
+
+                    <!-- Division Dropdown -->
+                    <div>
+                        <label for="filter-division" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            Division
+                        </label>
+                        <select id="filter-division" class="input-modern">
+                            <option value="">All Divisions</option>
+                        </select>
+                    </div>
+
+                    <!-- Category Checkboxes (keyed by Category ID) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Categories</span>
+                            <span class="text-[11px] text-slate-400 font-medium">Multi-select</span>
+                        </div>
+                        <div id="filter-category-checkboxes" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Salary Range Slider -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Salary Range (LPA)</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span id="salary-min-label" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-600/15 text-xs font-bold">₹0 LPA</span>
+                            <span class="text-xs text-slate-400">to</span>
+                            <span id="salary-max-label" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-600/15 text-xs font-bold">₹25 LPA</span>
+                        </div>
+
+                        <div class="relative h-6 flex items-center">
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full relative">
+                                <div id="salary-range-fill" class="absolute h-1.5 bg-gradient-to-r from-teal-700 to-teal-600 rounded-full" style="left: 0%; width: 100%;"></div>
+                            </div>
+                            <input id="filter-salary-min" type="range" min="0" max="25" step="0.5" value="0" class="dual-range-input" aria-label="Minimum Salary in LPA">
+                            <input id="filter-salary-max" type="range" min="0" max="25" step="0.5" value="25" class="dual-range-input" aria-label="Maximum Salary in LPA">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <button type="button" data-salary-preset="0,6" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50/60 text-xs font-medium text-slate-700 cursor-pointer transition">
+                                Up to ₹6 LPA
+                            </button>
+                            <button type="button" data-salary-preset="6,12" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50/60 text-xs font-medium text-slate-700 cursor-pointer transition">
+                                ₹6 – 12 LPA
+                            </button>
+                            <button type="button" data-salary-preset="12,25" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50/60 text-xs font-medium text-slate-700 cursor-pointer transition">
+                                ₹12+ LPA
+                            </button>
+                            <button type="button" data-salary-preset="0,25" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50/60 text-xs font-medium text-slate-700 cursor-pointer transition">
+                                Any Salary
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Results Area -->
+                <div class="lg:col-span-9 space-y-5">
+                    <div id="active-company-banner" class="hidden bg-teal-50 border border-teal-200 text-teal-900 rounded-2xl px-5 py-3.5 text-sm flex items-center justify-between"></div>
+
+                    <div id="active-filter-chips" class="hidden flex-wrap items-center gap-2"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/80 px-5 py-3.5 shadow-sm">
+                        <p id="jobs-result-count" class="text-sm font-semibold text-slate-700"></p>
+                        <p id="jobs-page-indicator" class="text-xs font-semibold text-slate-500"></p>
+                    </div>
+
+                    <!-- Search Results List -->
+                    <div id="jobs-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                    <!-- Pagination Controls -->
+                    <nav id="jobs-pagination" class="flex flex-wrap items-center justify-between gap-4 pt-4" aria-label="Job Results Pagination"></nav>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Apply Modal -->
+    <div id="apply-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-slate-200">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Quick Application</span>
+                    <h3 id="apply-modal-job-title" class="text-xl font-bold text-slate-950 mt-0.5">Apply for Job</h3>
+                    <p id="apply-modal-company" class="text-sm text-slate-500 font-medium mt-0.5"></p>
+                </div>
+                <button type="button" data-action="close-apply-modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-lg leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <form id="apply-modal-form" class="space-y-4">
+                <input type="hidden" id="apply-job-id">
+                <div>
+                    <label for="apply-cover-note" class="block text-sm font-semibold text-slate-700 mb-1.5">Short Note / Cover Message</label>
+                    <textarea
+                        id="apply-cover-note"
+                        rows="4"
+                        placeholder="Highlight your relevant skills and availability..."
+                        class="input-modern"
+                    ></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" data-action="close-apply-modal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-gradient px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-400 text-center py-6 text-xs border-t border-slate-800">
+        <p>&copy; 2026 JobsvaiPortal. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+    <script src="assets/js/public.js"></script>
+</body>
+</html>

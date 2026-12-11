@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobsvaiPortal | Modern Hiring &amp; Career Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9F8] text-slate-900" data-page="home">
+
+    <!-- Glass Sticky Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 text-xl font-bold text-slate-900">
+                <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                <span>Jobsvai<span class="text-teal-600">Portal</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+                <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-teal-600 shadow-sm">Home</a>
+                <a href="jobs.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Find Jobs</a>
+                <a href="companies.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Companies</a>
+                <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">About</a>
+                <a href="contact.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+            </div>
+
+            <div id="nav-auth-area" class="hidden md:flex items-center gap-2.5"></div>
+
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer" aria-label="Toggle Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
+            <a href="index.html" class="block text-teal-600 font-semibold">Home</a>
+            <a href="jobs.html" class="block text-slate-600 font-medium">Find Jobs</a>
+            <a href="companies.html" class="block text-slate-600 font-medium">Companies</a>
+            <a href="about.html" class="block text-slate-600 font-medium">About</a>
+            <a href="contact.html" class="block text-slate-600 font-medium">Contact</a>
+            <div id="mobile-nav-auth-area"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- 21st.dev Architectural Light Hero -->
+        <section class="relative overflow-hidden bg-grid-light hero-aurora border-b border-slate-200/80 pt-16 pb-20 px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm text-xs font-semibold text-slate-700 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Verified Hiring Platform &bull; 3 Role-Protected Portals</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-950 mb-5 leading-[1.1]">
+                    Find Your Next Role at
+                    <span class="bg-gradient-to-r from-teal-700 to-emerald-600 bg-clip-text text-transparent">
+                        Verified Companies
+                    </span>
+                </h1>
+
+                <p class="text-slate-600 mb-10 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Discover curated engineering, design, data, and finance opportunities. Apply in one click or manage your hiring pipeline effortlessly.
+                </p>
+
+                <!-- Floating Search Dock -->
+                <form action="jobs.html" method="get" class="bg-white max-w-3xl mx-auto p-2.5 rounded-2xl flex flex-col sm:flex-row gap-2.5 shadow-xl shadow-slate-900/5 border border-slate-200/90">
+                    <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 focus-within:bg-white focus-within:ring-2 focus-within:ring-teal-500/20">
+                        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        <input
+                            type="text"
+                            name="keyword"
+                            placeholder="Job title, skill, or company"
+                            class="w-full text-sm text-slate-900 bg-transparent outline-none"
+                        >
+                    </div>
+
+                    <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 focus-within:bg-white focus-within:ring-2 focus-within:ring-teal-500/20">
+                        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <input
+                            type="text"
+                            name="location"
+                            placeholder="City or Remote (e.g. Ahmedabad)"
+                            class="w-full text-sm text-slate-900 bg-transparent outline-none"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-gradient px-7 py-3 rounded-xl font-semibold text-sm cursor-pointer shrink-0">
+                        Search Jobs
+                    </button>
+                </form>
+
+                <!-- Quick Search Pills -->
+                <div class="mt-6 flex flex-wrap justify-center items-center gap-2 text-xs text-slate-500">
+                    <span class="font-medium">Trending:</span>
+                    <a href="jobs.html?keyword=Tailwind" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-300 hover:text-teal-600 transition">Tailwind CSS</a>
+                    <a href="jobs.html?keyword=Node.js" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-300 hover:text-teal-600 transition">Node.js</a>
+                    <a href="jobs.html?keyword=Design" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-300 hover:text-teal-600 transition">UI/UX Design</a>
+                    <a href="jobs.html?location=Remote" class="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-300 hover:text-teal-600 transition">Remote</a>
+                </div>
+
+                <!-- Bento Stats Strip -->
+                <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="bg-white/90 backdrop-blur rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                        <div id="stat-jobs-count" class="text-3xl font-extrabold text-slate-950">8+</div>
+                        <div class="text-xs font-medium text-slate-500 mt-1">Active Openings</div>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                        <div id="stat-companies-count" class="text-3xl font-extrabold text-teal-600">5+</div>
+                        <div class="text-xs font-medium text-slate-500 mt-1">Verified Employers</div>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                        <div id="stat-candidates-count" class="text-3xl font-extrabold text-emerald-600">1+</div>
+                        <div class="text-xs font-medium text-slate-500 mt-1">Registered Talent</div>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                        <div class="text-3xl font-extrabold text-slate-950">100%</div>
+                        <div class="text-xs font-medium text-slate-500 mt-1">Role-Protected Access</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trusted Partners Strip -->
+        <section class="bg-white border-b border-slate-200/80 py-6 px-6">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-6 text-slate-400 text-xs font-semibold uppercase tracking-widest">
+                <span class="text-slate-400">Hiring Partners</span>
+                <div class="flex flex-wrap items-center justify-center gap-8 text-slate-500 font-bold text-sm tracking-tight">
+                    <span>TechNova Solutions</span>
+                    <span>CloudPeak Systems</span>
+                    <span>FinEdge India</span>
+                    <span>PixelCraft Studio</span>
+                    <span>MedCore Labs</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore by Category -->
+        <section class="max-w-7xl mx-auto px-6 py-20">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Categories</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-950 mt-1">Explore Roles by Domain</h2>
+                </div>
+                <a href="jobs.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-700">
+                    All categories &rarr;
+                </a>
+            </div>
+
+            <div id="home-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- Featured Opportunities -->
+        <section class="bg-slate-100/70 py-20 px-6 border-y border-slate-200/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Live Listings</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-950 mt-1">Featured Opportunities</h2>
+                    </div>
+                    <a href="jobs.html" class="btn-gradient px-5 py-2.5 rounded-xl text-sm font-semibold">
+                        Browse All Jobs
+                    </a>
+                </div>
+
+                <div id="featured-jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- Dark Obsidian 21st.dev Portal Showcase -->
+        <section class="bg-slate-950 bg-grid-dark text-white py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-400/25 text-xs font-semibold uppercase tracking-wider mb-4">
+                        Platform Architecture
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3">One Ecosystem, Three Dedicated Portals</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        Built with strict role separation so Candidates, Employers, and Admins each work in an optimized, protected workspace.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Candidate Card -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-7 flex flex-col justify-between hover:border-teal-500/50 transition">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 border border-teal-500/25 flex items-center justify-center font-bold mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Candidate Portal</h3>
+                            <p class="text-sm text-slate-400 mb-5">Discover roles, verify via 6-digit OTP, save bookmarks, and track real-time hiring status.</p>
+                            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> 1-Click Job Applications</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Live Shortlist &amp; Hire Tracking</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Profile &amp; Resume Management</li>
+                            </ul>
+                        </div>
+                        <a href="../candidate-panel/register.html" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-semibold transition">
+                            Open Candidate Portal &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Employer Card -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-teal-500/40 p-7 flex flex-col justify-between shadow-lg shadow-teal-950/40">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 border border-teal-500/25 flex items-center justify-center font-bold mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Employer Portal</h3>
+                            <p class="text-sm text-slate-400 mb-5">Submit CIN/GST verification, publish active jobs, and review applicants effortlessly.</p>
+                            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Instant Live Job Publishing</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Shortlist, Hire &amp; Reject Actions</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Company Verification Workflow</li>
+                            </ul>
+                        </div>
+                        <a href="../employer-panel/register.html" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition">
+                            Open Employer Portal &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Admin Card -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-7 flex flex-col justify-between hover:border-emerald-500/50 transition">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center justify-center font-bold mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Web Admin Console</h3>
+                            <p class="text-sm text-slate-400 mb-5">Full governance over employer approvals, job moderation, users, and RBAC rules.</p>
+                            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Approve / Reject Verifications</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Platform Job Moderation</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Interactive RBAC Permissions</li>
+                            </ul>
+                        </div>
+                        <a href="../web-admin/login.html" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-sm font-semibold transition">
+                            Admin Console Login &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Verified Companies -->
+        <section class="max-w-7xl mx-auto px-6 py-20">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Trusted Teams</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-950 mt-1">Top Verified Companies</h2>
+                </div>
+                <a href="companies.html" class="text-sm font-semibold text-teal-600 hover:text-teal-700">View all companies &rarr;</a>
+            </div>
+
+            <div id="home-companies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- BootstrapMade-style Testimonials -->
+        <section class="bg-white border-t border-slate-200/80 py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Community Feedback</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-950 mt-1">Loved by Candidates &amp; Hiring Teams</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bento-card p-6">
+                        <div class="flex gap-1 text-amber-400 mb-3 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            "Saved my target frontend roles, applied in one click, and watched my application move to Shortlisted the same afternoon."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">AP</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Aarav Patel</div>
+                                <div class="text-xs text-slate-500">Frontend Developer</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card p-6">
+                        <div class="flex gap-1 text-amber-400 mb-3 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            "Posting a new job goes live instantly on Find Jobs, and managing candidate shortlists is effortless."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-full bg-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center">PS</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Priya Shah</div>
+                                <div class="text-xs text-slate-500">Talent Lead, TechNova</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card p-6">
+                        <div class="flex gap-1 text-amber-400 mb-3 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            "Strict role isolation and quick company verification approvals keep the entire portal clean and trustworthy."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">SA</span>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Operations Desk</div>
+                                <div class="text-xs text-slate-500">JobsvaiPortal Admin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gradient CTA Banner -->
+        <section class="max-w-7xl mx-auto px-6 pb-20 pt-6">
+            <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-teal-900 to-teal-800 p-8 md:p-12 text-white flex flex-wrap items-center justify-between gap-6 shadow-xl shadow-teal-900/20">
+                <div class="max-w-xl">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Ready to take the next step?</h2>
+                    <p class="text-blue-100 text-sm sm:text-base">Join JobsvaiPortal today as a Candidate or register your company to start hiring verified talent.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="jobs.html" class="bg-white text-slate-950 hover:bg-slate-100 px-6 py-3 rounded-xl font-semibold text-sm transition">
+                        Explore Jobs
+                    </a>
+                    <a href="login.html" class="bg-slate-950/30 hover:bg-slate-950/50 border border-white/25 text-white px-6 py-3 rounded-xl font-semibold text-sm transition">
+                        Switch Portals
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Apply Modal -->
+    <div id="apply-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-slate-200">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Quick Application</span>
+                    <h3 id="apply-modal-job-title" class="text-xl font-bold text-slate-950 mt-0.5">Apply for Job</h3>
+                    <p id="apply-modal-company" class="text-sm text-slate-500 font-medium mt-0.5"></p>
+                </div>
+                <button type="button" data-action="close-apply-modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-lg leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <form id="apply-modal-form" class="space-y-4">
+                <input type="hidden" id="apply-job-id">
+                <div>
+                    <label for="apply-cover-note" class="block text-sm font-semibold text-slate-700 mb-1.5">Short Note / Cover Message</label>
+                    <textarea
+                        id="apply-cover-note"
+                        rows="4"
+                        placeholder="Highlight your relevant skills and availability..."
+                        class="input-modern"
+                    ></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" data-action="close-apply-modal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-gradient px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-300 py-14 px-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+            <div>
+                <div class="flex items-center gap-2 text-xl font-bold text-white mb-3">
+                    <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-8 h-8 rounded-xl shadow-sm">
+                    <span>JobsvaiPortal</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">Connecting skilled candidates and verified employers across India with role-protected workflows.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3 text-sm">Explore</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="jobs.html" class="hover:text-white transition">Find Jobs</a></li>
+                    <li><a href="companies.html" class="hover:text-white transition">Verified Companies</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3 text-sm">Role Portals</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="../candidate-panel/login.html" class="hover:text-white transition">Candidate Login</a></li>
+                    <li><a href="../employer-panel/login.html" class="hover:text-white transition">Employer Login</a></li>
+                    <li><a href="../web-admin/login.html" class="hover:text-white transition">Admin Console</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3 text-sm">Portal Switcher</h4>
+                <p class="text-sm text-slate-400 mb-3">Jump to any role login or registration flow in one click.</p>
+                <a href="login.html" class="btn-gradient inline-block px-4 py-2 rounded-xl text-sm font-semibold">
+                    Open Portal Hub
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-slate-500">
+            &copy; 2026 JobsvaiPortal. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+    <script src="assets/js/public.js"></script>
+</body>
+</html>

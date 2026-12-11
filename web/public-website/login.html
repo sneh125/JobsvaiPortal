@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Portal | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9F8] bg-grid-light hero-aurora text-slate-900" data-page="portal-select">
+
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 text-xl font-bold text-slate-900">
+                <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                <span>Jobsvai<span class="text-teal-600">Portal</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+                <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Home</a>
+                <a href="jobs.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Find Jobs</a>
+                <a href="companies.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Companies</a>
+                <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">About</a>
+                <a href="contact.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+            </div>
+
+            <div id="nav-auth-area" class="hidden md:flex items-center gap-2.5"></div>
+        </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm text-teal-600 text-xs font-semibold uppercase tracking-wide mb-4">
+                Role-Based Access Control
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-950 mb-3">Select Your Account Portal</h1>
+            <p class="text-slate-600">
+                Each role has its own dedicated authentication flow and strictly isolated dashboard.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Candidate Card -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-700/15 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-950 mb-2">Candidate Portal</h2>
+                    <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                        Search verified jobs, apply in one click, save bookmarks, and track application status.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 mb-6">
+                        <li>&#10003; OTP-verified registration</li>
+                        <li>&#10003; Saved roles &amp; profile manager</li>
+                    </ul>
+                </div>
+                <div class="space-y-2.5">
+                    <a href="../candidate-panel/login.html" class="btn-gradient block w-full text-center py-2.5 rounded-xl font-semibold text-sm">
+                        Candidate Login
+                    </a>
+                    <a href="../candidate-panel/register.html" class="block w-full text-center border border-slate-200 text-slate-700 hover:bg-slate-50 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Candidate Register
+                    </a>
+                </div>
+            </div>
+
+            <!-- Employer Card -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-600/15 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-950 mb-2">Employer Portal</h2>
+                    <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                        Register your company, submit verification documents, post openings, and manage applicants.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 mb-6">
+                        <li>&#10003; Company CIN/GST verification</li>
+                        <li>&#10003; Applicant shortlisting &amp; hiring</li>
+                    </ul>
+                </div>
+                <div class="space-y-2.5">
+                    <a href="../employer-panel/login.html" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold text-sm transition">
+                        Employer Login
+                    </a>
+                    <a href="../employer-panel/register.html" class="block w-full text-center border border-slate-200 text-slate-700 hover:bg-slate-50 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Employer Register
+                    </a>
+                </div>
+            </div>
+
+            <!-- Admin Card -->
+            <div class="rounded-2xl bg-slate-950 bg-grid-dark text-white border border-slate-800 p-7 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-400 border border-teal-500/25 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                    </div>
+                    <h2 class="text-xl font-bold mb-2">Web Admin Console</h2>
+                    <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                        Approve company verifications, moderate job postings, manage users, and configure RBAC rules.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-400 mb-6">
+                        <li>&#10003; Platform-wide governance</li>
+                        <li>&#10003; Role permissions matrix</li>
+                    </ul>
+                </div>
+                <div class="space-y-2.5">
+                    <a href="../web-admin/login.html" class="block w-full text-center bg-white hover:bg-slate-100 text-slate-950 py-2.5 rounded-xl font-semibold text-sm transition">
+                        Admin Secure Login
+                    </a>
+                    <div class="text-center text-xs text-slate-500 pt-1">
+                        Restricted to authorized administrators
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 text-center py-6 text-xs border-t border-slate-800">
+        <p>&copy; 2026 JobsvaiPortal. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+</body>
+</html>

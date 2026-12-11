@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Register | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen bg-[#F8F9F8] text-slate-900" data-page="candidate-register">
+
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+        <aside class="hidden lg:flex lg:col-span-5 bg-slate-950 bg-grid-dark text-white p-10 flex-col justify-between">
+            <div>
+                <a href="../public-website/index.html" class="inline-flex items-center gap-2.5 text-xl font-bold text-white">
+                    <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-9 h-9 rounded-xl shadow-sm">
+                    <span>JobsvaiPortal</span>
+                </a>
+
+                <div class="mt-14">
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/25 text-xs font-semibold mb-4">
+                        Step 1 of 2 &bull; OTP Verification
+                    </span>
+                    <h2 class="text-3xl font-extrabold leading-tight mb-4">Build Your Candidate Profile in 60 Seconds</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-8">
+                        Verify your email with a 6-digit OTP and unlock instant 1-click applications across verified companies.
+                    </p>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 text-xs text-slate-400">
+                Strict role isolation ensures your personal profile and applications remain private to you and the employers you apply to.
+            </div>
+        </aside>
+
+        <main class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-10 bg-grid-light">
+            <div class="flex items-center justify-between max-w-lg w-full mx-auto">
+                <a href="../public-website/index.html" class="text-sm font-semibold text-slate-600 hover:text-teal-600">&larr; Public Home</a>
+                <a href="../employer-panel/register.html" class="text-xs font-semibold text-slate-500 hover:text-slate-900">Hiring? Employer Register &rarr;</a>
+            </div>
+
+            <div class="w-full max-w-lg mx-auto my-8 bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-9 shadow-xl shadow-slate-900/5">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 ring-1 ring-teal-700/15 text-xs font-semibold mb-3">
+                    Candidate Onboarding
+                </span>
+                <h1 class="text-2xl font-extrabold text-slate-950 mb-1">Create Candidate Account</h1>
+                <p class="text-sm text-slate-500 mb-6">Register to apply for verified openings across India.</p>
+
+                <div id="register-error" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm"></div>
+
+                <form id="candidate-register-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="reg-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name</label>
+                            <input id="reg-name" type="text" required placeholder="Sneh Prajapati" class="input-modern">
+                        </div>
+                        <div>
+                            <label for="reg-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone Number</label>
+                            <input id="reg-phone" type="tel" required placeholder="+91 98765 00000" class="input-modern">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="reg-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
+                        <input id="reg-email" type="email" required placeholder="sneh@example.com" class="input-modern">
+                    </div>
+
+                    <div>
+                        <label for="reg-skills" class="block text-sm font-semibold text-slate-700 mb-1.5">Primary Skills (comma-separated)</label>
+                        <input id="reg-skills" type="text" placeholder="HTML, Tailwind CSS, JavaScript" class="input-modern">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="reg-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+                            <input id="reg-password" type="password" required minlength="6" placeholder="Min 6 characters" class="input-modern">
+                        </div>
+                        <div>
+                            <label for="reg-confirm-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Confirm Password</label>
+                            <input id="reg-confirm-password" type="password" required minlength="6" placeholder="Repeat password" class="input-modern">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-gradient w-full py-3 rounded-xl font-semibold text-sm cursor-pointer">
+                        Register &amp; Send OTP
+                    </button>
+                </form>
+
+                <p class="text-center text-sm text-slate-600 mt-6">
+                    Already have an account?
+                    <a href="login.html" class="font-semibold text-teal-600 hover:underline">Sign In</a>
+                </p>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">
+                &copy; 2026 JobsvaiPortal &bull; Candidate Registration
+            </div>
+        </main>
+    </div>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+    <script src="js/candidate.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <defs>
+    <linearGradient id="jp-full-grad" x1="4" y1="4" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#115E59" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="48" height="48" rx="13" fill="url(#jp-full-grad)" />
+  <path d="M30.5 17.5V33.2C30.5 37.839 26.739 41.6 22.1 41.6C18.344 41.6 15.166 39.138 14.09 35.739" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M34.5 21.5L40 16M40 16H34.8M40 16V21.2" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="64" y="36" fill="#0F172A" font-family="Plus Jakarta Sans, Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">
+    Jobsvai<tspan fill="#0F766E">Portal</tspan>
+  </text>
+</svg>

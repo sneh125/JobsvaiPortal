@@ -1,0 +1,12 @@
+{
+  "name": "jobsvai-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JobsvaiPortal frontend workspace scripts",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "start": "npm --prefix web start",
+    "css:build": "npm --prefix web run css:build",
+    "css:watch": "npm --prefix web run css:watch"
+  }
+}

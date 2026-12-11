@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Verification | JobsvaiPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../shared-ui/images/logo-mark.svg">
+    <link rel="stylesheet" href="../shared-ui/css/style.css">
+</head>
+<body class="min-h-screen bg-[#F8F9F8] bg-grid-light hero-aurora text-slate-900 flex flex-col justify-between" data-page="employer-verify">
+
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <a href="dashboard.html" class="flex items-center gap-2 text-lg font-bold text-slate-900">
+                <img src="../shared-ui/images/logo-mark.svg" alt="JobsvaiPortal Logo" class="w-8 h-8 rounded-xl shadow-sm">
+                <span>Employer Verification</span>
+            </a>
+            <a href="dashboard.html" class="text-sm font-semibold text-teal-600 hover:underline">&larr; Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-6">
+        <div class="w-full max-w-xl bg-white rounded-3xl border border-slate-200/90 p-8 shadow-xl shadow-slate-900/5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Trust &amp; Compliance</span>
+                    <h1 id="verify-company-name" class="text-2xl font-extrabold text-slate-950 mt-0.5">Company Verification</h1>
+                    <p class="text-sm text-slate-500">Submit business registration details for Admin approval.</p>
+                </div>
+                <span id="verify-status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 ring-1 ring-amber-600/20">
+                    Pending
+                </span>
+            </div>
+
+            <div id="verify-error" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm"></div>
+
+            <form id="company-verify-form" class="space-y-4">
+                <div>
+                    <label for="verify-reg-no" class="block text-sm font-semibold text-slate-700 mb-1.5">CIN / Business Registration Number</label>
+                    <input id="verify-reg-no" type="text" required placeholder="U72200GJ2024PTC104921" class="input-modern">
+                </div>
+
+                <div>
+                    <label for="verify-gst-no" class="block text-sm font-semibold text-slate-700 mb-1.5">GST / Tax ID</label>
+                    <input id="verify-gst-no" type="text" required placeholder="24AABCT1234A1Z9" class="input-modern">
+                </div>
+
+                <div>
+                    <label for="verify-address" class="block text-sm font-semibold text-slate-700 mb-1.5">Registered Office Address</label>
+                    <textarea id="verify-address" rows="3" required placeholder="Full office address..." class="input-modern"></textarea>
+                </div>
+
+                <div>
+                    <label for="verify-doc-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Verification Document Reference</label>
+                    <input id="verify-doc-name" type="text" required placeholder="Certificate_of_Incorporation.pdf" class="input-modern">
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button type="submit" class="btn-gradient px-6 py-2.5 rounded-xl font-semibold text-sm cursor-pointer">
+                        Submit for Admin Review
+                    </button>
+                    <a href="dashboard.html" class="border border-slate-200 hover:bg-slate-50 text-slate-700 px-6 py-2.5 rounded-xl font-semibold text-sm">
+                        Go to Dashboard
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 text-xs text-slate-400">
+        &copy; 2026 JobsvaiPortal &bull; Employer Verification
+    </footer>
+
+    <script src="../shared-ui/js/data.js"></script>
+    <script src="../shared-ui/js/auth.js"></script>
+    <script src="../shared-ui/js/main.js"></script>
+    <script src="js/employer.js"></script>
+</body>
+</html>
