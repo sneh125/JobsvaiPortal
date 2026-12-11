@@ -809,64 +809,111 @@
     function initCompaniesPage() {
         const searchInput = document.getElementById("company-search");
         const industrySelect = document.getElementById("company-industry");
+        const sortSelect = document.getElementById("company-sort");
+        const hiringOnlyCheckbox = document.getElementById("company-hiring-only");
         const grid = document.getElementById("companies-list-grid");
         const countEl = document.getElementById("companies-count");
+        const kpiVerified = document.getElementById("companies-kpi-verified");
+        const kpiVacancies = document.getElementById("companies-kpi-vacancies");
+        const kpiHiring = document.getElementById("companies-kpi-hiring");
 
         const renderCompanies = () => {
-            const q = String(searchInput.value || "").trim().toLowerCase();
-            const ind = industrySelect.value;
-            const activeJobs = getActiveJobs();
+            const q = String(searchInput ? searchInput.value : "").trim().toLowerCase();
+            const ind = industrySelect ? industrySelect.value : "";
+            const sortBy = sortSelect ? sortSelect.value : "vacancies_desc";
+            const hiringOnly = Boolean(hiringOnlyCheckbox && hiringOnlyCheckbox.checked);
 
-            const list = getVerifiedCompanies().filter((c) => {
-                const matchQ =
-                    !q ||
-                    c.name.toLowerCase().includes(q) ||
-                    c.location.toLowerCase().includes(q) ||
-                    c.description.toLowerCase().includes(q);
-                const matchInd = !ind || c.industry === ind;
-                return matchQ && matchInd;
+            const activeJobs = getActiveJobs();
+            const allVerified = getVerifiedCompanies().map((comp) => {
+                const companyJobs = activeJobs.filter(
+                    (j) => j.companyId === comp.id || j.companyName === comp.name
+                );
+                return {
+                    comp,
+                    companyJobs,
+                    openCount: companyJobs.length
+                };
             });
 
+            const totalActiveVacancies = allVerified.reduce((sum, item) => sum + item.openCount, 0);
+            const activelyHiringCount = allVerified.filter((item) => item.openCount > 0).length;
+
+            if (kpiVerified) kpiVerified.textContent = String(allVerified.length);
+            if (kpiVacancies) kpiVacancies.textContent = String(totalActiveVacancies);
+            if (kpiHiring) kpiHiring.textContent = String(activelyHiringCount);
+
+            let list = allVerified.filter(({ comp, openCount }) => {
+                const matchQ =
+                    !q ||
+                    comp.name.toLowerCase().includes(q) ||
+                    comp.location.toLowerCase().includes(q) ||
+                    comp.industry.toLowerCase().includes(q) ||
+                    comp.description.toLowerCase().includes(q);
+                const matchInd = !ind || comp.industry === ind;
+                const matchHiring = !hiringOnly || openCount > 0;
+                return matchQ && matchInd && matchHiring;
+            });
+
+            if (sortBy === "name_asc") {
+                list.sort((a, b) => a.comp.name.localeCompare(b.comp.name));
+            } else {
+                list.sort((a, b) => b.openCount - a.openCount || a.comp.name.localeCompare(b.comp.name));
+            }
+
             if (countEl) {
-                countEl.textContent = `${list.length} verified employer${list.length === 1 ? "" : "s"}`;
+                countEl.textContent = `Showing ${list.length} verified employer${list.length === 1 ? "" : "s"}`;
             }
 
             if (!list.length) {
                 grid.innerHTML = `
                     <div class="col-span-full bento-card p-10 text-center text-slate-500">
-                        No verified companies match your search.
+                        No verified employers match your current filters.
                     </div>
                 `;
                 return;
             }
 
             grid.innerHTML = list
-                .map((comp) => {
-                    const openCount = activeJobs.filter(
-                        (j) => j.companyId === comp.id || j.companyName === comp.name
-                    ).length;
+                .map(({ comp, companyJobs, openCount }) => {
+                    const previewRoles = companyJobs
+                        .slice(0, 2)
+                        .map(
+                            (j) => `
+                            <a href="jobs.html?company=${encodeURIComponent(comp.name)}&keyword=${encodeURIComponent(j.title)}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/70 text-xs transition">
+                                <span class="font-semibold text-slate-800 truncate">${esc(j.title)}</span>
+                                <span class="text-teal-700 font-semibold shrink-0">${esc(j.salary)}</span>
+                            </a>
+                        `
+                        )
+                        .join("");
 
                     return `
                         <article class="bento-card p-6 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-start justify-between gap-3 mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-white font-bold text-xl flex items-center justify-center shadow-sm">
+                                    <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white font-bold text-xl flex items-center justify-center shadow-sm">
                                         ${esc(comp.name.charAt(0))}
                                     </div>
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                        Verified Employer
-                                    </span>
+                                    <div class="flex flex-col items-end gap-1.5">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                            Verified
+                                        </span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-800 ring-1 ring-teal-700/15">
+                                            ${openCount} Active Vacanc${openCount === 1 ? "y" : "ies"}
+                                        </span>
+                                    </div>
                                 </div>
                                 <h3 class="text-xl font-bold text-slate-900 mb-1">${esc(comp.name)}</h3>
                                 <p class="text-xs font-semibold text-teal-700 mb-2">${esc(comp.industry)}</p>
                                 <p class="text-xs text-slate-500 mb-3">${esc(comp.location)} &bull; ${esc(comp.size || "Growing Team")}</p>
-                                <p class="text-sm text-slate-600 mb-5 leading-relaxed">${esc(comp.description)}</p>
+                                <p class="text-sm text-slate-600 mb-4 leading-relaxed">${esc(comp.description)}</p>
+                                ${previewRoles ? `<div class="space-y-2 mb-5">${previewRoles}</div>` : ""}
                             </div>
                             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
                                 <span class="text-xs font-semibold text-slate-500">${openCount} Open Role${openCount === 1 ? "" : "s"}</span>
                                 <a href="jobs.html?company=${encodeURIComponent(comp.name)}" class="btn-gradient px-4 py-2 rounded-xl text-xs font-semibold">
-                                    View Jobs &rarr;
+                                    View ${openCount} Vacanc${openCount === 1 ? "y" : "ies"} &rarr;
                                 </a>
                             </div>
                         </article>
@@ -877,32 +924,83 @@
 
         if (searchInput) searchInput.addEventListener("input", renderCompanies);
         if (industrySelect) industrySelect.addEventListener("change", renderCompanies);
+        if (sortSelect) sortSelect.addEventListener("change", renderCompanies);
+        if (hiringOnlyCheckbox) hiringOnlyCheckbox.addEventListener("change", renderCompanies);
         renderCompanies();
+    }
+
+    function initAboutPage() {
+        const employersEl = document.getElementById("about-stat-employers");
+        const vacanciesEl = document.getElementById("about-stat-vacancies");
+        const candidatesEl = document.getElementById("about-stat-candidates");
+
+        const verifiedEmployers = getVerifiedCompanies().length;
+        const activeVacancies = getActiveJobs().length;
+        const candidates = window.JobsvaiData.getUsers().filter((u) => u.role === "candidate").length;
+
+        if (employersEl) employersEl.textContent = `${verifiedEmployers}+`;
+        if (vacanciesEl) vacanciesEl.textContent = `${activeVacancies}+`;
+        if (candidatesEl) candidatesEl.textContent = `${candidates}+`;
     }
 
     function initContactPage() {
         const form = document.getElementById("contact-form");
         const feedbackEl = document.getElementById("contact-feedback");
+        const ticketIdEl = document.getElementById("contact-ticket-id");
+        const errorEl = document.getElementById("contact-error");
         if (!form) return;
+
+        function showContactError(msg) {
+            if (!errorEl) return;
+            if (!msg) {
+                errorEl.classList.add("hidden");
+                errorEl.textContent = "";
+                return;
+            }
+            errorEl.textContent = msg;
+            errorEl.classList.remove("hidden");
+        }
 
         form.addEventListener("submit", (e) => {
             e.preventDefault();
+            showContactError("");
+            if (feedbackEl) feedbackEl.classList.add("hidden");
+
             const name = document.getElementById("contact-name").value.trim();
             const email = document.getElementById("contact-email").value.trim();
+            const mobileEl = document.getElementById("contact-mobile");
+            const mobile = mobileEl ? mobileEl.value.trim() : "";
             const subject = document.getElementById("contact-subject").value.trim();
             const message = document.getElementById("contact-message").value.trim();
 
-            if (!name || !email || !subject || !message) {
-                window.JobsvaiUI.showToast("Please complete all fields.", "error");
+            if (!name || !email || !mobile || !message) {
+                showContactError("Please enter your name, email, mobile number, and inquiry message.");
                 return;
             }
 
-            window.JobsvaiData.submitContactMessage({ name, email, subject, message });
-            form.reset();
-            if (feedbackEl) {
-                feedbackEl.classList.remove("hidden");
+            const digitsOnly = mobile.replace(/\D/g, "");
+            if (digitsOnly.length < 8) {
+                showContactError("Please enter a valid mobile number (at least 8 digits).");
+                return;
             }
-            window.JobsvaiUI.showToast("Message sent! Admin can also view it in the Admin Panel.", "success");
+
+            if (message.length < 10) {
+                showContactError("Please provide a slightly more detailed inquiry message (at least 10 characters).");
+                return;
+            }
+
+            const entry = window.JobsvaiData.submitContactMessage({
+                name,
+                email,
+                mobile,
+                subject,
+                message
+            });
+
+            form.reset();
+            if (ticketIdEl) ticketIdEl.textContent = entry.ticketId || entry.id;
+            if (feedbackEl) feedbackEl.classList.remove("hidden");
+            window.JobsvaiUI.showToast(`Inquiry ${entry.ticketId} submitted to Dhaka Support Desk!`, "success");
         });
     }
 
@@ -911,6 +1009,7 @@
         if (page === "home") initHomePage();
         if (page === "jobs") initJobsPage();
         if (page === "companies") initCompaniesPage();
+        if (page === "about") initAboutPage();
         if (page === "contact") initContactPage();
     });
 })();

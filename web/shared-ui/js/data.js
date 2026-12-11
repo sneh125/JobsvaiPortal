@@ -12,7 +12,7 @@
         ROLE_PERMISSIONS: "jp_role_permissions"
     };
 
-    const CURRENT_SEED_VERSION = "v2";
+    const CURRENT_SEED_VERSION = "v3";
 
     const CATEGORIES = [
         { id: "cat-1", name: "Software Development" },
@@ -24,6 +24,7 @@
     ];
 
     const DIVISIONS = [
+        "Dhaka",
         "Ahmedabad",
         "Surat",
         "Vadodara",
@@ -269,6 +270,36 @@
                 address: "SG Highway, Ahmedabad, Gujarat",
                 documentName: "BrightWave_Registration.pdf",
                 createdAt: "2026-12-01T14:25:00.000Z"
+            },
+            {
+                id: "comp-7",
+                name: "DhakaTech Systems",
+                industry: "Software Development",
+                location: "Gulshan-2, Dhaka, Bangladesh",
+                website: "https://dhakatech.example.bd",
+                size: "150+ Employees",
+                description: "Enterprise web platforms, mobile banking integrations, and cloud modernization built in Dhaka.",
+                verificationStatus: "verified",
+                registrationNo: "C-148920/2021",
+                gstNo: "BIN-004129810-0101",
+                address: "Road 71, Gulshan-2, Dhaka 1212",
+                documentName: "DhakaTech_RJSC_Cert.pdf",
+                createdAt: "2026-11-12T09:00:00.000Z"
+            },
+            {
+                id: "comp-8",
+                name: "Padma FinServ Ltd",
+                industry: "Finance & FinTech",
+                location: "Banani, Dhaka, Bangladesh",
+                website: "https://padmafinserv.example.bd",
+                size: "300+ Employees",
+                description: "Digital wallet infrastructure, SME credit analytics, and financial inclusion services across Bangladesh.",
+                verificationStatus: "verified",
+                registrationNo: "C-162310/2020",
+                gstNo: "BIN-003881204-0102",
+                address: "Kemal Ataturk Ave, Banani, Dhaka 1213",
+                documentName: "PadmaFinServ_License.pdf",
+                createdAt: "2026-11-15T11:20:00.000Z"
             }
         ];
 
@@ -552,6 +583,66 @@
                 description: "Scale B2B SaaS pipeline through paid acquisition, landing page experiments, and funnel analytics.",
                 status: "active",
                 postedAt: "2026-12-10T08:00:00.000Z"
+            },
+            {
+                id: "job-15",
+                title: "Full-Stack Laravel & Tailwind Developer",
+                companyId: "comp-7",
+                companyName: "DhakaTech Systems",
+                employerEmail: "careers@dhakatech.example.bd",
+                location: "Gulshan-2, Dhaka",
+                division: "Dhaka",
+                categoryId: "cat-1",
+                category: "Software Development",
+                type: "Full-Time",
+                experience: "2-4 Years",
+                salary: "₹7 - 11 LPA",
+                salaryMin: 7,
+                salaryMax: 11,
+                skills: ["Laravel", "PHP", "Tailwind CSS", "MySQL"],
+                description: "Build high-traffic recruitment and fintech web portals for enterprise clients in Dhaka.",
+                status: "active",
+                postedAt: "2026-12-10T10:30:00.000Z"
+            },
+            {
+                id: "job-16",
+                title: "Cloud Infrastructure & Security Engineer",
+                companyId: "comp-7",
+                companyName: "DhakaTech Systems",
+                employerEmail: "careers@dhakatech.example.bd",
+                location: "Dhaka (Hybrid)",
+                division: "Dhaka",
+                categoryId: "cat-4",
+                category: "Cloud & DevOps",
+                type: "Full-Time",
+                experience: "3-5 Years",
+                salary: "₹10 - 15 LPA",
+                salaryMin: 10,
+                salaryMax: 15,
+                skills: ["AWS", "Docker", "Nginx", "Linux"],
+                description: "Manage production cloud deployments, automated backups, and CI/CD pipelines.",
+                status: "active",
+                postedAt: "2026-12-10T12:15:00.000Z"
+            },
+            {
+                id: "job-17",
+                title: "Digital Banking & Risk Analyst",
+                companyId: "comp-8",
+                companyName: "Padma FinServ Ltd",
+                employerEmail: "hr@padmafinserv.example.bd",
+                location: "Banani, Dhaka",
+                division: "Dhaka",
+                categoryId: "cat-5",
+                category: "Finance",
+                type: "Full-Time",
+                experience: "1-3 Years",
+                salary: "₹6 - 9.5 LPA",
+                salaryMin: 6,
+                salaryMax: 9.5,
+                skills: ["Risk Analysis", "SQL", "Excel", "FinTech Ops"],
+                description: "Monitor digital payment transactions, merchant compliance, and portfolio risk metrics.",
+                status: "active",
+                postedAt: "2026-12-11T09:00:00.000Z"
             }
         ];
 
@@ -589,10 +680,12 @@
         const contacts = [
             {
                 id: "msg-1",
+                ticketId: "JP-INQ-104201",
                 name: "Kiran Joshi",
                 email: "kiran.joshi@example.com",
+                mobile: "+880 1711-223344",
                 subject: "Bulk Employer Onboarding Inquiry",
-                message: "We would like to onboard 5 regional hiring managers to JobsvaiPortal.",
+                message: "We would like to onboard 5 regional hiring managers in Dhaka to JobsvaiPortal.",
                 submittedAt: "2026-12-05T16:40:00.000Z"
             }
         ];
@@ -810,13 +903,15 @@
         return readJson(KEYS.CONTACTS, []);
     }
 
-    function submitContactMessage({ name, email, subject, message }) {
+    function submitContactMessage({ name, email, mobile, subject, message }) {
         const contacts = getContacts();
         const entry = {
             id: generateId("msg"),
+            ticketId: `JP-INQ-${String(Date.now()).slice(-6)}`,
             name: String(name || "").trim(),
             email: String(email || "").trim(),
-            subject: String(subject || "").trim(),
+            mobile: String(mobile || "").trim(),
+            subject: String(subject || "").trim() || "General Inquiry",
             message: String(message || "").trim(),
             submittedAt: new Date().toISOString()
         };

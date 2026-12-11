@@ -228,10 +228,15 @@
                         (msg) => `
                         <div class="bento-card p-5">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <h3 class="font-bold text-slate-950">${esc(msg.subject)}</h3>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-slate-950">${esc(msg.subject || "General Inquiry")}</h3>
+                                    ${msg.ticketId ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px] font-semibold">${esc(msg.ticketId)}</span>` : ""}
+                                </div>
                                 <span class="text-xs text-slate-400">${esc(window.JobsvaiUI.formatDate(msg.submittedAt))}</span>
                             </div>
-                            <p class="text-xs font-semibold text-teal-700 mb-2">${esc(msg.name)} (${esc(msg.email)})</p>
+                            <p class="text-xs font-semibold text-teal-700 mb-2">
+                                ${esc(msg.name)} &bull; ${esc(msg.email)}${msg.mobile ? ` &bull; ${esc(msg.mobile)}` : ""}
+                            </p>
                             <p class="text-sm text-slate-600">${esc(msg.message)}</p>
                         </div>
                     `
